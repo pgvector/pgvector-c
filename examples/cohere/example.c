@@ -26,7 +26,7 @@ char **embed(
     for (size_t i = 0; i < texts_size; i++) {
         cJSON_AddItemToArray(texts_json, cJSON_CreateStringReference(texts[i]));
     }
-    cJSON_AddStringToObject(request_json, "model", "embed-v4.0");
+    cJSON_AddStringToObject(request_json, "model", "embed-v5.0-pro");
     cJSON_AddStringToObject(request_json, "input_type", input_type);
     cJSON *embedding_types = cJSON_AddArrayToObject(request_json, "embedding_types");
     cJSON_AddItemToArray(embedding_types, cJSON_CreateString("ubinary"));
@@ -114,7 +114,7 @@ int main(void) {
     PQclear(res);
 
     res = PQexec(
-        conn, "CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(1536))"
+        conn, "CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(2048))"
     );
     assert(PQresultStatus(res) == PGRES_COMMAND_OK);
     PQclear(res);
